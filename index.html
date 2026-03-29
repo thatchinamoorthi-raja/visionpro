@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vision Pro Optical | Premium Eyewear – Seelayampatti</title>
+    <meta name="description"
+        content="Vision Pro Optical in Seelayampatti offers premium eyewear frames, contact lenses, power lenses, and cleaning solutions. Visit us on Theni Main Road." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        /* ========== RESET & BASE ========== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #ffffff;
+            --bg-card: #fafafa;
+            --bg-card2: #f0f9fa;
+            --accent: #00bac6;
+            --accent2: #007b87;
+            --gold: #f5a623;
+            --text: #1c1c1c;
+            --text-muted: #666666;
+            --border: rgba(0, 186, 198, 0.25);
+            --glow: 0 4px 20px rgba(0, 186, 198, 0.3);
+            --radius: 14px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* ========== ANIMATED NET BACKGROUND ========== */
+        #net-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.10;
+        }
+
+        /* ========== NAVBAR ========== */
+        nav {
+            position: fixed;
+            top: 36px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border-bottom: none;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow);
+            font-size: 22px;
+        }
+
+        .logo-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ========== SHOPPING CART STYLES ========== */
+        .cart-btn {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: var(--text);
+            transition: color 0.3s;
+            margin-right: 15px;
+        }
+        .cart-btn:hover { color: var(--accent); }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            border: 2px solid #fff;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1001;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.active { right: 0; }
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; }
+        .close-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: #888; }
+        
+        .cart-items { flex: 1; overflow-y: auto; padding: 24px; }
+        .cart-item { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dashed #eee; }
+        .cart-item img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; background: #f9f9f9; }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+        .cart-item-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+        .remove-item { color: #ff4d4f; cursor: pointer; font-size: 0.8rem; font-weight: 600; text-decoration: underline; margin-top: 4px; display: inline-block; }
+
+        .cart-footer { padding: 24px; border-top: 1px solid #eee; background: #fafafa; }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: 700; font-family: 'Rajdhani', sans-serif; margin-bottom: 16px; }
+        .checkout-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 16px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .checkout-btn:hover { box-shadow: 0 8px 24px rgba(0, 186, 198, 0.3); transform: translateY(-2px); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (max-width: 450px) { .cart-drawer { width: 100%; } }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--glow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 24px rgba(0, 186, 198, 0.5);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 140px 20px 80px;
+            background: linear-gradient(160deg, #e6fafb 0%, #f0fdfe 45%, #ffffff 100%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 186, 198, 0.1);
+            border: 1px solid rgba(0, 186, 198, 0.3);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 24px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            animation: fadeUp 0.9s 0.1s ease both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 580px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 36px;
+            animation: fadeUp 0.6s 0.2s ease both;
+            will-change: transform, opacity;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeUp 1s 0.3s ease both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: var(--glow);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 32px rgba(0, 186, 198, 0.55);
+        }
+
+        /* Order Summary Table inside Form */
+        .order-summary-box {
+            background: rgba(0, 186, 198, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none;
+        }
+        .order-summary-box h4 { font-family: 'Rajdhani', sans-serif; margin-bottom: 12px; color: var(--accent2); font-size: 1.2rem; }
+        .order-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .order-table th { text-align: left; padding: 8px; border-bottom: 1.5px solid var(--border); color: var(--text-muted); }
+        .order-table td { padding: 8px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .order-total-row { font-weight: 700; color: var(--accent2); font-size: 1.05rem; }
+
+        /* Cart Empty Placeholder in Contact Form */
+        #cartEmptyMsg {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0, 186, 198, 0.03);
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            display: none;
+        }
+        #cartEmptyMsg i { font-size: 3rem; color: var(--accent); opacity: 0.2; margin-bottom: 15px; }
+        #cartEmptyMsg h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; margin-bottom: 8px; }
+        #cartEmptyMsg p { color: var(--text-muted); margin-bottom: 20px; }
+        .shop-now-btn { display: inline-block; background: var(--accent); color: #fff; padding: 10px 24px; border-radius: 50px; font-weight: 600; transition: 0.3s; }
+        .shop-now-btn:hover { background: var(--accent2); transform: translateY(-2px); }
+
+        .btn-outline {
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            background: transparent;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeUp 1s 0.4s ease both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== SECTION COMMON ========== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 90px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(0, 186, 198, 0.1);
+            border: 1px solid rgba(0, 186, 198, 0.3);
+            color: var(--accent);
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* ========== PRODUCTS ========== */
+        #products {
+            background: #ffffff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-color: var(--accent);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            background: var(--bg-card2);
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.35rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .price small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: box-shadow 0.25s, transform 0.2s;
+        }
+
+        .add-btn:hover {
+            box-shadow: 0 0 16px rgba(0, 186, 198, 0.45);
+            transform: scale(1.05);
+        }
+
+        /* ========== SERVICES ========== */
+        #services {
+            background: #f5f5f5;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, rgba(0, 186, 198, 0.15), rgba(0, 123, 135, 0.08));
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .service-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-desc {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== CONTACT FORM ========== */
+        #contact {
+            background: #f5f5f5;
+        }
+
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .info-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(0, 186, 198, 0.15), rgba(0, 123, 135, 0.06));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 0.97rem;
+            font-weight: 500;
+        }
+
+        /* MAP PLACEHOLDER */
+        .map-box {
+            margin-top: 28px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 200px;
+            background: var(--bg-card2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: invert(0.85) hue-rotate(180deg);
+        }
+
+        /* FORM */
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+        }
+
+        .contact-form h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .contact-form p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(0, 186, 198, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 186, 198, 0.15);
+        }
+
+        .form-group select option {
+            background: #ffffff;
+            color: #1c1c1c;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--glow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(0, 186, 198, 0.55);
+        }
+
+        .success-msg {
+            display: none;
+            background: rgba(0, 255, 128, 0.1);
+            border: 1px solid rgba(0, 255, 128, 0.3);
+            color: #00ff80;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: #1c2d3f;
+            border-top: 1px solid var(--border);
+            padding: 48px 40px 28px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.9rem;
+            margin-top: 12px;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom span {
+            color: var(--accent);
+        }
+
+        /* ========== ANNOUNCEMENT BAR ========== */
+        .announce-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 102;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #fff;
+            text-align: center;
+            padding: 7px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .announce-bar span {
+            white-space: nowrap;
+        }
+
+        .announce-bar .sep {
+            opacity: 0.5;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 30px rgba(0, 186, 198, 0.4);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            nav {
+                padding: 14px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 70px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 28px;
+            }
+
+            .contact-form {
+                padding: 26px 20px;
+            }
+        }
+
+        /* ========== RIPPLE TOUCH EFFECT ========== */
+        .product-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 160, 23, 0.35);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ========== FRAME SHAPES SECTION ========== */
+        #frame-shapes {
+            background: #ffffff;
+        }
+
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .shape-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .shape-card:hover,
+        .shape-card.active {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 4px 22px rgba(0, 186, 198, 0.25);
+        }
+
+        .shape-card.active {
+            background: rgba(0, 186, 198, 0.08);
+        }
+
+        .shape-svg {
+            width: 80px;
+            height: 50px;
+            margin: 0 auto 14px;
+            display: block;
+        }
+
+        .shape-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .shape-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .shape-selected-label {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        /* ===== HERO SLIDER REBUILD ===== */
+        .hero-slider-section {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin-top: 90px;
+            overflow: hidden;
+            z-index: 1;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .slide-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .hs-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: right center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
+            flex-direction: row;
+            background-color: #fff;
+            filter: contrast(1.02) brightness(1.02);
+            padding-right: 5%;
+        }
+
+        .hs-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 35%, rgba(255, 255, 255, 0.1) 65%, transparent 100%);
+            z-index: 1;
+        }
+
+        .hs-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 5%;
+            color: #1a1a1a;
+            max-width: 800px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .hs-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(0, 186, 198, 0.25);
+        }
+
+        .hs-sub-tag {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hs-content h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            color: #111;
+        }
+
+        .hs-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin: 0 0 32px 0;
+            max-width: 500px;
+            color: #444;
+        }
+
+        .hs-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 16px rgba(0, 186, 198, 0.3);
+        }
+
+        .hs-btn:hover {
+            background: var(--accent2);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .s-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 186, 198, 0.3);
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .s-dot.active {
+            background: var(--accent);
+            transform: scale(1.35);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #111;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .slider-arrow.prev {
+            left: 20px;
+        }
+
+        .slider-arrow.next {
+            right: 20px;
+        }
+
+        @media(max-width:600px) {
+            .hs-content {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announce-bar">
+        <span><i class="fa-solid fa-eye"></i>&nbsp; </strong> Your Eyes, Our Expertise.</span>
+        <span class="sep">|</span>
+        <span><i class="fa-solid fa-lightbulb"></i>&nbsp; </strong> Free delivery.</span>
+        <span class="sep">|</span>
+        <span><i class="fa-solid fa-phone"></i>&nbsp; <a href="tel:7200391844"
+                style="color:#fff; text-decoration:underline;">Call 7200391844.</a></span>
+    </div>
+
+    <!-- Animated Net Background -->
+    <canvas id="net-canvas"></canvas>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">🛒 Item added to enquiry!</div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav>
+        <div class="logo">
+            <div class="logo-text">Vision <span>Pro</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="shop.html">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <div class="cart-btn" onclick="toggleCart()">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+            <a href="#contact" class="nav-cta">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <!-- Items added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotalDisplay">₹0</span></div>
+            <button class="checkout-btn" onclick="checkoutCart()">Complete Details →</button>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SLIDER ==================== -->
+    <section class="hero-slider-section" id="home">
+        <div class="slide-track" id="slideTrack">
+            <!-- Slide 1: Kids -->
+            <div class="hs-slide" style="background-image: url('banner-kids.png');">
+                <div class="hs-content">
+                    <div class="hs-tag">VISION PRO OPTICAL</div>
+                    <span class="hs-sub-tag"><i class="fa-solid fa-child"></i> Kids Collection</span>
+                    <h2>Frames for Little Stars</h2>
+                    <p>Fun, durable &amp; stylish eyewear for children. Light frames, vibrant colors they'll love.</p>
+                    <a href="#products" class="hs-btn">Shop Kids &rarr;</a>
+                </div>
+            </div>
+            <!-- Slide 2: Men -->
+            <div class="hs-slide" style="background-image: url('banner-men.png');">
+                <div class="hs-content">
+                    <div class="hs-tag">VISION PRO OPTICAL</div>
+                    <span class="hs-sub-tag"><i class="fa-solid fa-user-tie"></i> Men's Collection</span>
+                    <h2>Bold Frames for Bold Men</h2>
+                    <p>Titanium, acetate &amp; metal frames in sharp styles. From boardroom to outdoors.</p>
+                    <a href="#products" class="hs-btn">Shop Men &rarr;</a>
+                </div>
+            </div>
+            <!-- Slide 3: Women -->
+            <div class="hs-slide" style="background-image: url('banner-women.png');">
+                <div class="hs-content">
+                    <div class="hs-tag">VISION PRO OPTICAL</div>
+                    <span class="hs-sub-tag"><i class="fa-solid fa-heart"></i> Women's Collection</span>
+                    <h2>Frames as Unique as You</h2>
+                    <p>Cat-eye, oval, rimless &amp; designer frames for every woman. Gorgeous from every angle.</p>
+                    <a href="#products" class="hs-btn">Shop Women &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="slider-arrow prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-arrow next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <div class="slider-dots" id="sliderDots">
+            <button class="s-dot active" onclick="goToSlide(0)"></button>
+            <button class="s-dot" onclick="goToSlide(1)"></button>
+            <button class="s-dot" onclick="goToSlide(2)"></button>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS ==================== -->
+    <section id="products">
+        <div class="section-header reveal">
+            <div class="section-tag">Our Collection</div>
+            <h2 class="section-title">Premium Products</h2>
+            <p class="section-desc">Handpicked collections for every style and prescription need, at unbeatable prices.
+            </p>
+        </div>
+
+        <div class="products-grid" id="homeProductsGrid">
+            <!-- Dynamic products will be loaded here via Admin page -->
+        </div>
+
+        <div style="text-align:center; margin-top:50px;">
+            <a href="shop.html" class="btn-primary" style="display:inline-block; margin-bottom: 20px;">View Full
+                Inventory &rarr;</a>
+            <br>
+            <a href="admin.html" style="color:var(--text-muted); font-size:0.85rem; text-decoration:underline;">Admin
+                Panel: Add Products</a>
+        </div>
+    </section>
+
+
+
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services">
+        <div class="section-header reveal">
+            <div class="section-tag">What We Offer</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-desc">Comprehensive optical care from expert professionals.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Eye Testing', 'Experience precise computerized refraction and comprehensive vision assessment conducted by our certified professionals. We use state-of-the-art diagnostic equipment to detect even the slightest refractive errors, ensuring your prescription is 100% accurate for perfect visual clarity.', this)">
+                <div class="service-icon"><i class="fa-solid fa-microscope"></i></div>
+                <div class="service-name">Eye Testing</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Frame Fitting', 'Our experts provide personalized frame selection and fitting consultations tailored specifically to your unique face shape, skin tone, and style. We ensure maximum all-day comfort with proper bridge alignment and weight distribution so your glasses feel completely natural.', this)">
+                <div class="service-icon"><i class="fa-solid fa-glasses"></i></div>
+                <div class="service-name">Frame Fitting</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Lens Cutting', 'We offer fast, on-site precision lens cutting and glazing services using advanced optical machinery. Whether you need high-index, anti-reflective, or progressive lenses, our skilled technicians ensure a flawless fit into your chosen frames.', this)">
+                <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <div class="service-name">Lens Cutting</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Contact Lens Trial', 'New to contacts? Enjoy our trial fittings complete with expert, one-on-one guided instruction. We will teach you proper techniques for insertion, removal, and daily hygiene, ensuring maximum comfort and safety.', this)">
+                <div class="service-icon"><i class="fa-solid fa-eye-dropper"></i></div>
+                <div class="service-name">Contact Lens Trial</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Warranty &amp; Repair', 'We stand behind our quality. Enjoy a comprehensive 1-year warranty on premium frames. We also offer lifetime free maintenance, including nose-pad replacements, screw tightening, ultrasonic cleaning, and professional frame alignment.', this)">
+                <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="service-name">Warranty &amp; Repair</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+            <div class="service-card reveal"
+                onclick="showServiceDetails('Home Delivery', 'Convenience at your doorstep. We offer fast, free, and secure home delivery for all eyewear purchases within Seelayampatti and surrounding localities. Simply place your order and we will safely deliver it right to your home.', this)">
+                <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <div class="service-name">Home Delivery</div>
+                <div class="service-click-hint" style="font-size:0.8rem; color:var(--accent); margin-top:8px;"><i
+                        class="fa-solid fa-hand-pointer"></i> Touch to view</div>
+            </div>
+        </div>
+
+        <!-- NEW: Service details container shown below -->
+        <div id="service-details-box"
+            style="display:none; max-width:800px; margin: 40px auto 0; background:var(--bg-card); padding:30px; border-radius:16px; border:2px solid var(--accent); text-align:center; box-shadow:0 10px 30px rgba(0,186,198,0.15); transition: opacity 0.3s ease;">
+            <div class="service-icon" style="margin: 0 auto 15px;"><i class="fa-solid fa-info-circle"></i></div>
+            <h3 id="sd-title"
+                style="font-family:'Rajdhani',sans-serif; font-size:1.6rem; color:var(--accent); margin-bottom:10px;">
+            </h3>
+            <p id="sd-desc" style="font-size:1.05rem; color:var(--text); line-height:1.6;"></p>
+        </div>
+    </section>
+
+    <!-- ==================== AWARENESS SECTION ==================== -->
+    <section id="awareness"
+        style="background: linear-gradient(135deg, #00bac6 0%, #007b87 100%); color: #fff; padding: 60px 40px; margin: 40px 0; border-radius: 20px; text-align: center;">
+        <div class="reveal">
+            <h2 style="font-family:'Rajdhani',sans-serif; font-size: 2.5rem; margin-bottom: 20px;">Protect Your Vision
+            </h2>
+            <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto 30px; opacity: 0.9;">
+                Eye health is often ignored until problems arise. Regular screenings can detect issues like glaucoma and
+                macular degeneration early, saving your sight.
+            </p>
+            <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; width: 250px;">
+                    <i class="fa-solid fa-laptop-code" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <h4>Digital Strain</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Blink often and use blue-cut lenses for heavy screen
+                        use.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; width: 250px;">
+                    <i class="fa-solid fa-sun" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <h4>UV Protection</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">UV400 sunglasses are essential even on cloudy days.
+                    </p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; width: 250px;">
+                    <i class="fa-solid fa-calendar-check" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <h4>Annual Checkups</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">A simple 20-minute test can save years of vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <div class="section-tag">Get In Touch</div>
+            <h2 class="section-title">Visit Us or Reach Out</h2>
+            <p class="section-desc">We'd love to help you find your perfect eyewear. Drop us a message!</p>
+        </div>
+        <div class="contact-wrapper">
+
+            <!-- Info Side -->
+            <div class="contact-info reveal">
+                <h3>Vision Pro Optical</h3>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <div class="info-label">Address</div>
+                        <div class="info-value">Theni Main Road, Seelayampatti<br />Tamil Nadu, India</div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <div class="info-label">Phone</div>
+                        <div class="info-value"><a href="tel:7200391844" style="color:var(--accent)">7200391844</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <div class="info-label">Email</div>
+                        <div class="info-value"><a href="mailto:visionproopticals01@gmail.com"
+                                style="color:var(--accent)">visionproopticals01@gmail.com</a></div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <div class="info-label">Working Hours</div>
+                        <div class="info-value">Mon – Sat: 9:00 AM – 8:00 PM<br />Sunday: 10:00 AM – 5:00 PM</div>
+                    </div>
+                </div>
+
+                <!-- Map embed (dark filtered) -->
+                <div class="map-box">
+                    <iframe src="https://maps.google.com/maps?q=Seelayampatti,+Theni+Main+Road,+Tamil+Nadu&output=embed"
+                        title="Vision Pro Optical Location" allowfullscreen loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Form Side -->
+            <div class="contact-form reveal">
+                <h3>Customer Details Form</h3>
+                <p>Fill in your details and we'll get back to you within 24 hours.</p>
+
+                <div id="cartEmptyMsg">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    <h4>Your Cart is Empty</h4>
+                    <p>Please add a product to your cart to complete the checkout details.</p>
+                    <a href="shop.html" class="shop-now-btn">Browse Products</a>
+                </div>
+
+                <form id="customerForm" novalidate>
+                    <div id="formFieldsWrapper" style="display: none;">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">First Name *</label>
+                            <input type="text" id="fname" name="fname" placeholder="Eg. Raj" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name *</label>
+                            <input type="text" id="lname" name="lname" placeholder="Eg. Kumar" required />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="Your age" min="1" max="120" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prescription">Do you have a prescription?</label>
+                        <select id="prescription" name="prescription">
+                            <option value="" disabled selected>-- Select --</option>
+                            <option value="yes">Yes, I have one</option>
+                            <option value="no">No, need eye test</option>
+                            <option value="na">Not applicable</option>
+                        </select>
+                    </div>
+
+                    <!-- Order Summary integration -->
+                    <div class="order-summary-box" id="orderSummaryBox">
+                        <h4><i class="fa-solid fa-list-check"></i> Your Order Summary</h4>
+                        <table class="order-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th style="text-align:right;">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderSummaryBody">
+                                <!-- Cart items synced here -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="order-total-row">
+                                    <td style="padding-top:15px;">Total Amount</td>
+                                    <td style="text-align:right; padding-top:15px;" id="orderTotalForm">₹0</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p style="font-size:0.75rem; color:#888; margin-top:10px;">* Final price may vary based on lens selection.</p>
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitBtn">Send Details →</button>
+                    </div> <!-- End of formFieldsWrapper -->
+                    <p id="successMsg" style="display: none; color: #4caf50; font-weight: 600; text-align: center; margin-top: 15px;">
+                        Sent! Check your Gmail (Sent Items).
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-eye"></i></div>
+                    <div class="logo-text">Vision <span>Pro</span></div>
+                </div>
+                <p>Your trusted optical care partner in Seelayampatti. Premium eyewear, expert advice, and exceptional
+                    service.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#products">Designer Frames</a></li>
+                    <li><a href="#products">Contact Lenses</a></li>
+                    <li><a href="#products">Power Lenses</a></li>
+                    <li><a href="#products">Cleaning Solutions</a></li>
+                    <li><a href="#products">Sunglasses</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 <span>Vision Pro Optical</span>. All rights reserved. Theni Main Road, Seelayampatti.</p>
+            <p><i class="fa-solid fa-phone" style="color:var(--accent)"></i> <a href="tel:7200391844"
+                    style="color:var(--accent)">7200391844</a> &nbsp;|&nbsp; <i class="fa-solid fa-envelope"
+                    style="color:var(--accent)"></i> <a href="mailto:visionproopticals01@gmail.com"
+                    style="color:var(--accent)">visionproopticals01@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        /* ---- ANIMATED NET CANVAS ---- */
+        const canvas = document.getElementById('net-canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H, dots = [];
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const DOT_COUNT = 30;
+        const MAX_DIST = 100;
+
+        for (let i = 0; i < DOT_COUNT; i++) {
+            dots.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                r: Math.random() * 2 + 1
+            });
+        }
+
+        function drawNet() {
+            ctx.clearRect(0, 0, W, H);
+            for (let i = 0; i < dots.length; i++) {
+                const d = dots[i];
+                d.x += d.vx; d.y += d.vy;
+                if (d.x < 0 || d.x > W) d.vx *= -1;
+                if (d.y < 0 || d.y > H) d.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0,186,198,0.6)';
+                ctx.fill();
+
+                for (let j = i + 1; j < dots.length; j++) {
+                    const d2 = dots[j];
+                    const dx = d.x - d2.x, dy = d.y - d2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < MAX_DIST) {
+                        ctx.beginPath();
+                        ctx.moveTo(d.x, d.y);
+                        ctx.lineTo(d2.x, d2.y);
+                        ctx.strokeStyle = `rgba(0,186,198,${(1 - dist / MAX_DIST) * 0.3})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawNet);
+        }
+        drawNet();
+
+        /* ---- SCROLL REVEAL ---- */
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        /* ---- RIPPLE EFFECT ---- */
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('pointerdown', function (e) {
+                const r = document.createElement('span');
+                r.className = 'ripple';
+                const rect = card.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+                card.appendChild(r);
+                r.addEventListener('animationend', () => r.remove());
+            });
+        });
+
+        /* ---- FRAME SHAPE SELECT ---- */
+        function selectShape(el, name) {
+            document.querySelectorAll('.shape-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('shapeMsg').innerHTML =
+                `<i class="fa-solid fa-check-circle" style="color:#4caf50"></i> You selected: <strong>${name}</strong> frame — visit us to try it on!`;
+            const sel = document.getElementById('product');
+            if (sel) sel.value = 'designer-frames';
+        }
+
+        /* ---- TOAST ---- */
+        function showToast(product) {
+            const t = document.getElementById('toast');
+            t.innerHTML = `<i class="fa-solid fa-circle-check"></i> Enquiry added: ${product}`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3200);
+        }
+
+        /* ---- FORM SUBMIT → OPEN GMAIL COMPOSE ---- */
+        document.getElementById('customerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const age = document.getElementById('age').value.trim();
+            const rx = document.getElementById('prescription').value;
+
+            if (!fname || !lname || !phone) {
+                alert('Please fill in all required fields (*)');
+                return;
+            }
+
+            // Generate message from cart instead of manual textarea
+            let cartItemsStr = "No items selected.";
+            let total = 0;
+            if (cart.length > 0) {
+                cartItemsStr = "";
+                cart.forEach(item => {
+                    cartItemsStr += `- ${item.name} (₹${item.price})\n`;
+                    total += parseInt(item.price);
+                });
+                cartItemsStr += `TOTAL: ₹${total}`;
+            }
+
+            const subject = encodeURIComponent(`New Customer Order – ${fname} ${lname}`);
+            const body = encodeURIComponent(
+                `VISION PRO OPTICAL — NEW CUSTOMER ORDER
+==========================================
+Name       : ${fname} ${lname}
+Phone      : ${phone}
+Email      : ${email || 'Not provided'}
+Age        : ${age || 'Not provided'}
+Prescription: ${rx || 'Not specified'}
+
+ORDER SUMMARY:
+${cartItemsStr}
+==========================================
+Sent from Vision Pro website form.`);
+
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Opening Gmail...';
+            btn.disabled = true;
+
+            window.open(`https://mail.google.com/mail/?view=cm&to=visionproopticals01%40gmail.com&su=${subject}&body=${body}`, '_blank');
+
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'block';
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Details';
+                btn.disabled = false;
+                document.getElementById('customerForm').reset();
+            }, 1500);
+        });
+
+        /* ---- ACTIVE NAV HIGHLIGHT ---- */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+            });
+            navLinks.forEach(a => {
+                a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+            });
+        });
+
+        /* ---- HERO SLIDER LOGIC REBUILD ---- */
+        var hsIdx = 0;
+        var hsTrack = document.getElementById('slideTrack');
+        var sDots = document.querySelectorAll('.s-dot');
+        var totalSlides = 3;
+        function updateSlider() {
+            if (!hsTrack) return;
+            hsTrack.style.transform = `translateX(-${hsIdx * 100}%)`;
+            sDots.forEach((d, i) => d.classList.toggle('active', i === hsIdx));
+        }
+        function moveSlide(dir) {
+            hsIdx = (hsIdx + dir + totalSlides) % totalSlides;
+            updateSlider();
+            resetTimer();
+        }
+        function goToSlide(n) {
+            hsIdx = n;
+            updateSlider();
+            resetTimer();
+        }
+        var sTimer = setInterval(() => moveSlide(1), 5000);
+        function resetTimer() {
+            clearInterval(sTimer);
+            sTimer = setInterval(() => moveSlide(1), 5000);
+        }
+
+        /* ---- SHOPPING CART LOGIC ---- */
+        let cart = JSON.parse(localStorage.getItem('vp_cart')) || [];
+
+        function updateCartUI() {
+            // Update Badge
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.innerText = cart.length;
+
+            // Update Drawer List
+            const list = document.getElementById('cartItemsList');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+            if (!list) return;
+
+            list.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                list.innerHTML = '<div style="text-align:center; color:#888; padding:40px 0;"><i class="fa-solid fa-cart-shopping" style="font-size:3rem; margin-bottom:15px; opacity:0.1;"></i><p>Your cart is empty.</p></div>';
+                totalDisplay.innerText = '₹0';
+                syncCartToForm(); // Sync empty cart
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += parseInt(item.price);
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price}</div>
+                            <span class="remove-item" onclick="removeFromCart(${index})">Remove</span>
+                        </div>
+                    </div>
+                `;
+            });
+            totalDisplay.innerText = '₹' + total;
+            syncCartToForm(); // Sync whenever cart updates
+        }
+
+        function syncCartToForm() {
+            const box = document.getElementById('orderSummaryBox');
+            const body = document.getElementById('orderSummaryBody');
+            const totalFm = document.getElementById('orderTotalForm');
+            const prodSel = document.getElementById('product');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            const formFields = document.getElementById('formFieldsWrapper');
+
+            if (!emptyMsg || !formFields) return;
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                formFields.style.display = 'none';
+                if (box) box.style.display = 'none';
+                return;
+            }
+
+            // Show Form & Hide Empty Message
+            emptyMsg.style.display = 'none';
+            formFields.style.display = 'block';
+            if (box) box.style.display = 'block';
+
+            if (!body) return;
+            body.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += parseInt(item.price);
+                body.innerHTML += `<tr><td>${item.name}</td><td style="text-align:right;">₹${item.price}</td></tr>`;
+            });
+
+            totalFm.innerText = '₹' + total;
+        }
+
+        function addToCart(productId) {
+            const allProducts = JSON.parse(localStorage.getItem('vp_products')) || [];
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                localStorage.setItem('vp_cart', JSON.stringify(cart));
+                updateCartUI();
+                showToast(product.name + " added to cart!");
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('vp_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('active');
+            document.getElementById('cartOverlay').style.display = 
+                document.getElementById('cartDrawer').classList.contains('active') ? 'block' : 'none';
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) return alert("Your cart is empty!");
+            
+            // Reverted back to the user's manual Gmail approach per request
+            // But now scrolling to the form for full details first
+            toggleCart(); // Close drawer
+            
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+                syncCartToForm();
+            }
+        }
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', updateCartUI);
+
+        /* ---- DYNAMIC HOME PRODUCTS ---- */
+        function renderHomeProducts() {
+            const container = document.getElementById('homeProductsGrid');
+            if (!container) return;
+
+            const products = JSON.parse(localStorage.getItem('vp_products')) || [];
+            container.innerHTML = '';
+
+            if (products.length === 0) {
+                container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; background:var(--bg-card); border-radius:12px; border:1px solid var(--border); color:var(--text-muted);">No products in inventory yet. Add products via the Admin Panel.</div>';
+                return;
+            }
+
+            const latest = [...products].reverse().slice(0, 3);
+            latest.forEach(p => {
+                container.innerHTML += `
+                    <div class="product-card reveal visible">
+                        <div class="product-img-wrap">
+                            <img src="${p.image}" alt="${p.name}" style="padding:15px; object-fit:contain; background:#fff;"/>
+                            <div class="product-badge">${p.category}</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+                            <div class="product-desc">Shape: ${p.shape}</div>
+                            <div class="product-footer">
+                                <div class="price">₹${p.price}</div>
+                                <button class="add-btn" onclick="addToCart(${p.id})">
+                                    <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        document.addEventListener('DOMContentLoaded', renderHomeProducts);
+
+        /* ---- INTERACTIVE SERVICES ---- */
+        function showServiceDetails(title, desc, cardEl) {
+            // Remove active highlight from all cards
+            document.querySelectorAll('.service-card').forEach(c => {
+                c.style.borderColor = 'var(--border)';
+                c.style.transform = 'translateY(0)';
+            });
+            // Highlight active card
+            cardEl.style.borderColor = 'var(--accent)';
+            cardEl.style.transform = 'translateY(-6px)';
+
+            // Populate and show the details box
+            const box = document.getElementById('service-details-box');
+            document.getElementById('sd-title').innerText = title;
+            document.getElementById('sd-desc').innerText = desc;
+
+            box.style.display = 'block';
+
+            // Optional: slight smooth scroll to the box if on mobile
+            if (window.innerWidth < 600) {
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    </script>
+</body>
+
+</html>
